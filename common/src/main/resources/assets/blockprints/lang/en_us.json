@@ -13,6 +13,7 @@
   "blockprints.description_title": "Description",
   "key.category.blockprints.general": "Blockprints",
   "key.blockprints.open_menu": "Open Menu",
+  "key.blockprints.tool_menu": "Hold to Scroll Tool Menu",
   "blockprints.select_first": "Select first corner",
   "blockprints.select_second": "Select second corner",
   "blockprints.uploading": "Uploading structure...",
