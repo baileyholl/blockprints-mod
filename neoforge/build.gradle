@@ -56,20 +56,12 @@ repositories {
         }
     }
     maven {
-        name = "Illusive Soulworks maven"
-        url = "https://maven.theillusivec4.top/"
-    }
-    maven {
         name = "Jared's maven"
         url = "https://maven.blamejared.com/"
     }
     maven {
         name = 'Forge'
         url = "https://maven.minecraftforge.net"
-    }
-    maven {
-        name = "OctoStudios"
-        url = uri("https://maven.octo-studios.com/releases")
     }
     maven { url = "https://mvn.devos.one/snapshots" } // Registrate
     maven { url = "https://maven.createmod.net" } // Ponder, Flywheel
