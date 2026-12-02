@@ -14,7 +14,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastBufferedInputStream;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
@@ -57,14 +56,13 @@ public class Template {
     private static final ImmutableList<Property<?>> DENY_PROPERTIES = ImmutableList.of(
             BlockStateProperties.AGE_1, BlockStateProperties.AGE_2, BlockStateProperties.AGE_3, BlockStateProperties.AGE_4,
             BlockStateProperties.AGE_5, BlockStateProperties.AGE_7, BlockStateProperties.AGE_15, BlockStateProperties.AGE_25,
-            DoublePlantBlock.HALF, BlockStateProperties.WATERLOGGED, BlockStateProperties.LIT, BlockStateProperties.HAS_RECORD,
+            BlockStateProperties.WATERLOGGED, BlockStateProperties.LIT, BlockStateProperties.HAS_RECORD,
             BlockStateProperties.HAS_BOOK, BlockStateProperties.OPEN, BlockStateProperties.STAGE
     );
 
     public static ArrayList<StatePos> listForDire(BlockPos startRaw, BlockPos endRaw, Level level){
         ArrayList<StatePos> list = new ArrayList<>();
-        AABB area = AABB.encapsulatingFullBlocks(startRaw, endRaw);
-        BlockPos.betweenClosedStream(area).map(BlockPos::immutable).forEach(pos -> {
+        BlockPos.betweenClosedStream(startRaw, endRaw).map(BlockPos::immutable).forEach(pos -> {
             if (validStateForDire(level.getBlockState(pos), level, pos))
                 list.add(new StatePos(cleanBlockState(level.getBlockState(pos)), pos.subtract(startRaw)));
             else

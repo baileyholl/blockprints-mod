@@ -21,6 +21,8 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 
 import java.io.ByteArrayInputStream;
@@ -57,8 +59,12 @@ public class DownloadScreen extends BaseSchematicScreen {
                 entries.add(new BlockListEntry(resourceLocation.toString(), count));
                 hasMissing = true;
             } else {
+                BlockState defaultState = thing.defaultBlockState();
+                if (defaultState.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF) || defaultState.hasProperty(BlockStateProperties.BED_PART)) {
+                    count = (count + 1) / 2;
+                }
                 ItemStack renderStack = new ItemStack(thing);
-                entries.add(new BlockListEntry(renderStack.getHoverName().getString(), entry.getB(), renderStack));
+                entries.add(new BlockListEntry(renderStack.getHoverName().getString(), count, renderStack));
             }
         }
     }
